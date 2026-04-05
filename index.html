@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agrinho | Fase 1 - Plantio | Programação no Scratch</title>
+
+<style>
+html{scroll-behavior:smooth;}
+:root{
+  --primary:#0f3b78;
+  --primary-2:#1b5ea7;
+  --accent:#f2c94c;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#1f2d3d;
+  --border:#d6e0eb;
+  --soft:#eef6ff;
+  --soft-green:#eefaf2;
+  --soft-yellow:#fff8e6;
+  --soft-red:#fff1f1;
+  --soft-blue:#edf5ff;
+  --shadow:0 8px 22px rgba(15,59,120,.08);
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+.wrap{
+  max-width:1380px;
+  margin:auto;
+  padding:0 16px;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+  margin-top:24px;
+}
+
+.sidebar{
+  position:sticky;
+  top:18px;
+  background:var(--card);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:18px;
+  max-height:calc(100vh - 36px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:#b9cbe0 #eef4fb;
+}
+
+.sidebar::-webkit-scrollbar{
+  width:10px;
+}
+
+.sidebar::-webkit-scrollbar-track{
+  background:#eef4fb;
+  border-radius:999px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+  background:#b9cbe0;
+  border-radius:999px;
+  border:2px solid #eef4fb;
+}
+
+.sidebar h2{
+  font-size:18px;
+  color:var(--primary);
+  margin-bottom:12px;
+}
+
+.sidebar p{
+  font-size:14px;
+  color:#516173;
+  margin-bottom:14px;
+}
+
+.side-nav{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.side-nav li{
+  margin:8px 0;
+}
+
+.side-nav a{
+  display:block;
+  text-decoration:none;
+  color:var(--text);
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  transition:.2s ease;
+  font-size:14px;
+  line-height:1.35;
+}
+
+.side-nav a:hover{
+  background:#edf5ff;
+  border-color:#bfd4ea;
+  color:var(--primary);
+}
+
+.content-area{
+  min-width:0;
+}
+
+h1,h2,h3,p{margin-top:0;}
+
+ul{
+  padding-left:20px;
+}
+
+.govbar{
+  background:#08294f;
+  color:#fff;
+  padding:8px;
+  text-align:center;
+  font-size:14px;
+}
+
+.topbar{
+  background:#0d345f;
+  color:#fff;
+  padding:10px;
+  text-align:center;
+  font-size:15px;
+}
+
+header{
+  background:linear-gradient(180deg,var(--primary),var(--primary-2));
+  color:#fff;
+  padding:34px 0;
+}
+
+.header-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.25);
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:14px;
+  margin-bottom:14px;
+}
+
+header h1{
+  margin:0 0 12px 0;
+  font-size:34px;
+}
+
+header p{
+  max-width:900px;
+  margin:0;
+  font-size:18px;
+}
+
+.card{
+  background:var(--card);
+  padding:22px;
+  border-radius:16px;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+}
+
+.card h2{
+  color:var(--primary);
+  margin-bottom:12px;
+}
+
+.card h3{
+  color:var(--primary-2);
+  margin-bottom:8px;
+}
+
+.mission-box{
+  background:linear-gradient(180deg,#f6fbff,#edf5ff);
+  border-left:6px solid var(--primary-2);
+}
+
+.goal-box{
+  background:linear-gradient(180deg,#f7fff8,#eefaf2);
+  border-left:6px solid #39a96b;
+}
+
+.rule-box{
+  background:linear-gradient(180deg,#fffaf0,#fff2cf);
+  border-left:6px solid var(--accent);
+}
+
+.reflection-box{
+  background:linear-gradient(180deg,#fffdf7,#fff9e7);
+  border-left:6px solid #d9a400;
+}
+
+.code-box{
+  background:#f7fbff;
+  color:#123;
+  border-radius:14px;
+  padding:14px;
+  overflow:auto;
+  font-family:Arial, sans-serif;
+  font-size:15px;
+  white-space:normal;
+  border:1px solid #d6e6f5;
+}
+
+.scratch-lines{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.block-line{
+  display:inline-block;
+  width:fit-content;
+  max-width:100%;
+  padding:10px 14px;
+  border-radius:16px;
+  font-weight:bold;
+  line-height:1.35;
+  box-shadow:0 2px 4px rgba(0,0,0,.06);
+}
+
+.block-event{
+  background:#ffbf00;
+  color:#4a3400;
+}
+
+.block-control{
+  background:#ffab19;
+  color:#5b3400;
+}
+
+.block-looks{
+  background:#9b59d0;
+  color:#fff;
+}
+
+.block-variables{
+  background:#ff8c1a;
+  color:#fff;
+}
+
+.block-messages{
+  background:#ffbf00;
+  color:#4a3400;
+}
+
+.block-sensing{
+  background:#5cb1d6;
+  color:#08364a;
+}
+
+.block-operator{
+  background:#56c271;
+  color:#083d17;
+}
+
+.block-comment{
+  background:#eef5fb;
+  color:#35506b;
+  border:1px dashed #b7ccde;
+  font-weight:normal;
+}
+
+.indent-1{ margin-left:24px; }
+.indent-2{ margin-left:48px; }
+.indent-3{ margin-left:72px; }
+
+.callout{
+  background:#fff6dd;
+  border-left:5px solid var(--accent);
+  padding:15px;
+  border-radius:12px;
+  margin-top:12px;
+}
+
+.two-col{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:16px;
+}
+
+.three-col{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+
+.four-col{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+
+.mini-card{
+  background:var(--soft);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+
+.option-card{
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  background:#fff;
+}
+
+.option-card.good{
+  background:var(--soft-green);
+  border-color:#b6e3c4;
+}
+
+.option-card.bad{
+  background:var(--soft-red);
+  border-color:#efc0c0;
+}
+
+.answer-box,
+.short-answer-box,
+.challenge-box,
+.checklist-box,
+.info-box{
+  background:#fffdf6;
+  border-left:5px solid var(--accent);
+  padding:14px;
+  border-radius:12px;
+  margin-top:14px;
+}
+
+.scratch-card{
+  background:#f8fbff;
+  border:1px solid #cfe0f4;
+  border-radius:16px;
+  padding:18px;
+  margin-top:16px;
+}
+
+.label-soft{
+  display:inline-block;
+  background:#edf5ff;
+  color:var(--primary);
+  border:1px solid #cfe0f4;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.checklist{
+  list-style:none;
+  padding-left:0;
+  margin:0;
+}
+
+.checklist li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:10px 0;
+  padding:10px 12px;
+  background:#fff;
+  border:1px solid #eadfb2;
+  border-radius:10px;
+}
+
+.checklist input{
+  transform:scale(1.2);
+}
+
+footer{
+  margin-top:30px;
+}
+
+@media (max-width:980px){
+  .layout{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    position:relative;
+    top:auto;
+  }
+}
+
+@media (max-width:700px){
+  header h1{font-size:28px;}
+  header p{font-size:16px;}
+  .card{padding:18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="govbar">Ambiente Educacional</div>
+<div class="topbar">Projeto Agrinho | Robótica e Programação com Scratch</div>
+
+<header>
+  <div class="wrap">
+    <div class="header-tag">Orientação digital do projeto</div>
+    <h1>💻 Fase 1 – Plantio</h1>
+    <p>Aprenda a organizar a primeira fase do seu jogo no Scratch. Nesta página, você vai entender o que a fase precisa fazer, quais variáveis devem ser criadas e como montar os blocos de programação na ordem correta.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>📚 Navegação</h2>
+      <p>Use o menu para ir direto para a parte da programação que você quer estudar. Se necessário, role o painel para ver todas as seções.</p>
+      <ul class="side-nav">
+        <li><a href="#antes-programar">💡 Antes de programar</a></li>
+        <li><a href="#passo-a-passo">🧭 Passo a passo</a></li>
+        <li><a href="#variaveis">📊 Variáveis do jogo</a></li>
+        <li><a href="#palco-inicio">🟦 Palco – início da fase</a></li>
+        <li><a href="#narrador">🗣️ Ator narrador</a></li>
+        <li><a href="#botoes-decisao">🎮 Botões de decisão</a></li>
+        <li><a href="#botao-irrigacao">💧 Botão – Irrigação controlada</a></li>
+        <li><a href="#botao-desperdicio">🚱 Botão – Desperdiçar água</a></li>
+        <li><a href="#botao-solo">🌱 Botão – Cuidar do solo</a></li>
+        <li><a href="#botao-agrotoxico">☠️ Botão – Agrotóxico em excesso</a></li>
+        <li><a href="#palco-fim">🟦 Verificar fim da fase</a></li>
+        <li><a href="#resultado-final">🏁 Resultado final</a></li>
+        <li><a href="#erros-comuns">🚨 Erros comuns</a></li>
+        <li><a href="#check-final">🎯 Check final</a></li>
+      </ul>
+    </aside>
+
+    <div class="content-area">
+
+  <section class="card mission-box" id="antes-programar">
+    <h2>💡 Antes de programar</h2>
+    <h3>O que sua fase precisa fazer</h3>
+    <p>Na Fase 1, o jogador deverá fazer <strong>uma escolha sobre a água</strong> e <strong>uma escolha sobre o solo</strong>.</p>
+    <p>Cada escolha precisa gerar uma consequência. No final, o jogo deve mostrar se as decisões foram boas ou ruins.</p>
+    <div class="callout">
+      <strong>Ideia central:</strong> se o jogador clicar, alguma coisa precisa mudar. Um jogo com escolhas precisa ter consequência.
+    </div>
+  </section>
+
+  <section class="card goal-box" id="passo-a-passo">
+    <h2>🧭 Passo a passo para montar no Scratch</h2>
+    <p>Siga esta ordem para construir a fase com mais segurança:</p>
+    <ol>
+      <li>Criar o cenário da plantação</li>
+      <li>Criar as variáveis do jogo</li>
+      <li>Criar o ator narrador</li>
+      <li>Criar os botões de escolha</li>
+      <li>Programar o que acontece ao clicar</li>
+      <li>Programar o final da fase</li>
+      <li>Testar o funcionamento</li>
+    </ol>
+    <div class="callout">
+      <strong>Dica:</strong> não pule etapas. O funcionamento do jogo depende dessa sequência.
+    </div>
+  </section>
+
+  <section class="card" id="variaveis">
+    <h2>📊 Variáveis do jogo</h2>
+    <p>Antes de programar, você deve criar estas variáveis no Scratch.</p>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h3>🌍 Variáveis principais</h3>
+        <p>Servem para mostrar o resultado do jogo:</p>
+        <ul>
+          <li><code>sustentabilidade</code></li>
+          <li><code>produção</code></li>
+          <li><code>pontos</code></li>
+        </ul>
+      </div>
+
+      <div class="mini-card">
+        <h3>⚙️ Variáveis de controle</h3>
+        <p>Servem para o jogo saber quando a fase termina:</p>
+        <ul>
+          <li><code>agua_escolhida</code></li>
+          <li><code>solo_escolhido</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>🧠 Como funcionam</h3>
+      <p>Se o jogador fizer boas escolhas, os valores aumentam. Se fizer escolhas ruins, os valores diminuem.</p>
+      <p>Quando água e solo forem escolhidos, a fase termina automaticamente.</p>
+    </div>
+  </section>
+
+  <section class="card" id="palco-inicio">
+    <h2>🟦 Palco – início da fase</h2>
+    <p><strong>Função:</strong> preparar o jogo para começar.</p>
+
+    <div class="scratch-card">
+      <div class="label-soft">Bloco do palco</div>
+      <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando bandeira verde for clicada</div>
+<div class="block-line block-looks indent-1">mude o pano de fundo para [plantio v]</div>
+<div class="block-line block-variables indent-1">defina [sustentabilidade v] para [0]</div>
+<div class="block-line block-variables indent-1">defina [produção v] para [0]</div>
+<div class="block-line block-variables indent-1">defina [pontos v] para [0]</div>
+<div class="block-line block-variables indent-1">defina [agua_escolhida v] para [0]</div>
+<div class="block-line block-variables indent-1">defina [solo_escolhido v] para [0]</div>
+<div class="block-line block-messages indent-1">transmita [iniciar fase 1 v]</div>
+</div></div>
+      <div class="info-box">
+        <h3>🧠 O que esse bloco faz</h3>
+        <p>Coloca o cenário da fase, zera todas as variáveis e inicia o funcionamento do jogo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="narrador">
+    <h2>🗣️ Ator narrador</h2>
+    <p><strong>Função:</strong> explicar a missão ao jogador.</p>
+
+    <div class="scratch-card">
+      <div class="label-soft">Bloco do ator narrador</div>
+      <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando eu receber [iniciar fase 1 v]</div>
+<div class="block-line block-looks indent-1">mostre</div>
+<div class="block-line block-looks indent-1">diga [Você está iniciando sua plantação.] por [2] segundos</div>
+<div class="block-line block-looks indent-1">diga [Escolha com cuidado.] por [2] segundos</div>
+<div class="block-line block-looks indent-1">diga [Suas decisões vão afetar o meio ambiente e a produção.] por [3] segundos</div>
+</div></div>
+      <div class="info-box">
+        <h3>🧠 O que esse bloco faz</h3>
+        <p>Apresenta a fase e orienta o jogador antes das escolhas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="botoes-decisao">
+    <h2>🎮 Botões de decisão</h2>
+    <p>No Scratch, tudo que aparece na tela é chamado de ator. No nosso jogo, esses atores funcionam como botões, porque o jogador clica neles para tomar decisões. Primeiro o botão aparece. Depois, ao ser clicado, ele altera as variáveis do jogo.</p>
+
+    <div class="four-col">
+      <div class="option-card good">
+        <h3>💧 Irrigação controlada</h3>
+        <p>Escolha correta relacionada ao uso da água.</p>
+      </div>
+      <div class="option-card bad">
+        <h3>🚱 Desperdiçar água</h3>
+        <p>Escolha errada relacionada ao uso da água.</p>
+      </div>
+      <div class="option-card good">
+        <h3>🌱 Cuidar do solo</h3>
+        <p>Escolha correta relacionada ao solo.</p>
+      </div>
+      <div class="option-card bad">
+        <h3>☠️ Agrotóxico em excesso</h3>
+        <p>Escolha errada relacionada ao solo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="botao-irrigacao">
+    <h2>💧 Botão – Irrigação controlada</h2>
+    <p><strong>Função:</strong> representar uma escolha correta.</p>
+    <p>No Scratch, este botão é um ator configurado para ser clicado pelo jogador.</p>
+
+    <div class="two-col">
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 1 – Aparecer</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando eu receber [iniciar fase 1 v]</div>
+<div class="block-line block-looks indent-1">mostre</div>
+</div></div>
+      </div>
+
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 2 – Ação</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando este ator for clicado</div>
+<div class="block-line block-variables indent-1">mude [sustentabilidade v] por [1]</div>
+<div class="block-line block-variables indent-1">mude [produção v] por [1]</div>
+<div class="block-line block-variables indent-1">mude [pontos v] por [1]</div>
+<div class="block-line block-variables indent-1">defina [agua_escolhida v] para [1]</div>
+<div class="block-line block-looks indent-1">diga [Boa escolha! A água foi usada corretamente.] por [2] segundos</div>
+<div class="block-line block-looks indent-1">esconda</div>
+</div></div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>🧠 O que acontece</h3>
+      <p>Essa escolha melhora o ambiente, aumenta a produção e registra a decisão da água.</p>
+    </div>
+  </section>
+
+  <section class="card" id="botao-desperdicio">
+    <h2>🚱 Botão – Desperdiçar água</h2>
+    <p><strong>Função:</strong> representar uma escolha errada.</p>
+
+    <div class="two-col">
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 1 – Aparecer</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando eu receber [iniciar fase 1 v]</div>
+<div class="block-line block-looks indent-1">mostre</div>
+</div></div>
+      </div>
+
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 2 – Ação</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando este ator for clicado</div>
+<div class="block-line block-variables indent-1">mude [sustentabilidade v] por [-1]</div>
+<div class="block-line block-variables indent-1">mude [produção v] por [-1]</div>
+<div class="block-line block-variables indent-1">mude [pontos v] por [-1]</div>
+<div class="block-line block-variables indent-1">defina [agua_escolhida v] para [1]</div>
+<div class="block-line block-looks indent-1">diga [Má escolha! O desperdício prejudicou a plantação.] por [2] segundos</div>
+<div class="block-line block-looks indent-1">esconda</div>
+</div></div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>🧠 O que acontece</h3>
+      <p>Essa escolha piora o ambiente, reduz a produção e registra a decisão da água.</p>
+    </div>
+  </section>
+
+  <section class="card" id="botao-solo">
+    <h2>🌱 Botão – Cuidar do solo</h2>
+    <p><strong>Função:</strong> representar uma escolha correta relacionada ao solo.</p>
+
+    <div class="two-col">
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 1 – Aparecer</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando eu receber [iniciar fase 1 v]</div>
+<div class="block-line block-looks indent-1">mostre</div>
+</div></div>
+      </div>
+
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 2 – Ação</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando este ator for clicado</div>
+<div class="block-line block-variables indent-1">mude [sustentabilidade v] por [1]</div>
+<div class="block-line block-variables indent-1">mude [produção v] por [1]</div>
+<div class="block-line block-variables indent-1">mude [pontos v] por [1]</div>
+<div class="block-line block-variables indent-1">defina [solo_escolhido v] para [1]</div>
+<div class="block-line block-looks indent-1">diga [Boa escolha! O solo ficou saudável.] por [2] segundos</div>
+<div class="block-line block-looks indent-1">esconda</div>
+</div></div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>🧠 O que acontece</h3>
+      <p>Essa escolha melhora o ambiente, aumenta a produção e registra a decisão do solo.</p>
+    </div>
+  </section>
+
+  <section class="card" id="botao-agrotoxico">
+    <h2>☠️ Botão – Agrotóxico em excesso</h2>
+    <p><strong>Função:</strong> representar uma escolha errada relacionada ao solo.</p>
+
+    <div class="two-col">
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 1 – Aparecer</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando eu receber [iniciar fase 1 v]</div>
+<div class="block-line block-looks indent-1">mostre</div>
+</div></div>
+      </div>
+
+      <div class="scratch-card">
+        <div class="label-soft">Bloco 2 – Ação</div>
+        <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando este ator for clicado</div>
+<div class="block-line block-variables indent-1">mude [sustentabilidade v] por [-1]</div>
+<div class="block-line block-variables indent-1">mude [produção v] por [-1]</div>
+<div class="block-line block-variables indent-1">mude [pontos v] por [-1]</div>
+<div class="block-line block-variables indent-1">defina [solo_escolhido v] para [1]</div>
+<div class="block-line block-looks indent-1">diga [Má escolha! O solo foi prejudicado.] por [2] segundos</div>
+<div class="block-line block-looks indent-1">esconda</div>
+</div></div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>🧠 O que acontece</h3>
+      <p>Essa escolha reduz os resultados e registra a decisão do solo.</p>
+    </div>
+  </section>
+
+  <section class="card" id="palco-fim">
+    <h2>🟦 Palco – verificar fim da fase</h2>
+    <p><strong>Função:</strong> saber quando o jogador terminou as escolhas.</p>
+
+    <div class="scratch-card">
+      <div class="label-soft">Bloco do palco</div>
+      <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando bandeira verde for clicada</div>
+<div class="block-line block-control indent-1">para sempre</div>
+<div class="block-line block-control indent-2">se &lt;&lt;(agua_escolhida) = [1]&gt; e &lt;(solo_escolhido) = [1]&gt;&gt; então</div>
+<div class="block-line block-messages indent-3">transmita [fim da fase 1 v]</div>
+<div class="block-line block-control indent-3">pare [este script v]</div>
+<div class="block-line block-control indent-2">fim</div>
+</div></div>
+      <div class="info-box">
+        <h3>🧠 O que esse bloco faz</h3>
+        <p>Verifica se as duas decisões já foram feitas e encerra a fase automaticamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="resultado-final">
+    <h2>🟦 Palco – resultado final</h2>
+    <p><strong>Função:</strong> mostrar o desempenho do jogador.</p>
+
+    <div class="scratch-card">
+      <div class="label-soft">Bloco do palco</div>
+      <div class="code-box"><div class="scratch-lines">
+<div class="block-line block-event">quando eu receber [fim da fase 1 v]</div>
+<div class="block-line block-control indent-1">espere [1] segundos</div>
+<div class="block-line block-control indent-1">se &lt;(sustentabilidade) = [2]&gt; então</div>
+<div class="block-line block-looks indent-2">diga [Excelente! Você fez escolhas sustentáveis.] por [3] segundos</div>
+<div class="block-line block-control indent-1">senão</div>
+<div class="block-line block-control indent-2">se &lt;(sustentabilidade) = [0]&gt; então</div>
+<div class="block-line block-looks indent-3">diga [Você misturou acertos e erros.] por [3] segundos</div>
+<div class="block-line block-control indent-2">senão</div>
+<div class="block-line block-looks indent-3">diga [Suas escolhas prejudicaram o ambiente.] por [3] segundos</div>
+<div class="block-line block-control indent-1">fim</div>
+</div></div>
+      <div class="info-box">
+        <h3>🧠 O que esse bloco faz</h3>
+        <p>Mostra ao jogador se as decisões da fase foram boas, medianas ou prejudiciais.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card rule-box" id="erros-comuns">
+    <h2>🚨 Erros comuns ao programar</h2>
+    <ul>
+      <li>Esquecer de criar as variáveis</li>
+      <li>Escrever o nome da variável errado</li>
+      <li>Não zerar os valores no início</li>
+      <li>Não esconder a opção após o clique</li>
+      <li>Não registrar <code>agua_escolhida</code> ou <code>solo_escolhido</code></li>
+      <li>A fase não terminar</li>
+    </ul>
+  </section>
+
+  <section class="card reflection-box" id="check-final">
+    <h2>🎯 Check final</h2>
+    <p>Antes de considerar sua fase pronta, confira:</p>
+    <div class="checklist-box">
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Variáveis criadas corretamente</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Botões funcionando</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Pontuação alterando</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Fase termina automaticamente</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Mensagem final aparece</label></li>
+      </ul>
+    </div>
+  </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="govbar">
+  Template adaptado para orientação digital do Projeto Agrinho
+</footer>
+
+</body>
+</html>
